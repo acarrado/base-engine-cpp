@@ -1,0 +1,57 @@
+{
+  "version": "2.0.0",
+  "tasks": [
+    {
+      "label": "build-debug",
+      "type": "shell",
+      "command": "cl.exe",
+      "args": [
+        "/std:c++20",
+        "/Zi",
+        "/FC",
+        "/MDd",
+        "/EHsc",
+        "/nologo",
+        "/D_DEBUG",
+        "/Fe${workspaceFolder}\\build\\debug\\base_engine.exe",
+        "${workspaceFolder}\\*.cpp",
+        "/link",
+        "gdi32.lib",
+        "dwmapi.lib",
+        "user32.lib"
+      ],
+      "options": {
+        "cwd": "${workspaceFolder}\\build\\debug"
+      },
+      "problemMatcher": ["$msCompile"],
+      "group": {
+        "kind": "build",
+        "isDefault": true
+      },
+      "detail": "Compilation Debug avec cl.exe"
+    },
+    {
+      "label": "build-release",
+      "type": "shell",
+      "command": "cl.exe",
+      "args": [
+        "/std:c++20",
+        "/O2",
+        "/EHsc",
+        "/nologo",
+        "/Fe${workspaceFolder}\\build\\release\\base_engine.exe",
+        "${workspaceFolder}\\*.cpp",
+        "/link",
+        "gdi32.lib",
+        "dwmapi.lib",
+        "user32.lib"
+      ],
+      "options": {
+        "cwd": "${workspaceFolder}\\build\\release"
+      },
+      "problemMatcher": ["$msCompile"],
+      "group": "build",
+      "detail": "Compilation Release avec cl.exe"
+    }
+  ]
+}
